@@ -1,0 +1,129 @@
+---
+layout: archive
+title: ""
+permalink: /workingpapers/
+author_profile: true
+---
+
+{% include base_path %}
+
+<style>
+.working-paper {
+  margin-bottom: 40px;
+  padding-bottom: 25px;
+  border-bottom: 1px solid var(--global-border-color, #e0e0e0);
+}
+
+.working-paper h3 {
+  font-size: 1.2em;
+  margin-top: 20px;
+  margin-bottom: 8px;
+}
+
+.wp-coauthors {
+  font-size: 0.95em;
+  margin-bottom: 15px;
+}
+
+.wp-content {
+  display: flex;
+  align-items: flex-start;
+  gap: 25px;
+}
+
+.wp-text {
+  flex: 3;
+  min-width: 0;
+  font-size: 0.9em;
+  line-height: 1.6;
+}
+
+.wp-figure {
+  flex: 2;
+  min-width: 0;
+}
+
+.wp-figure img {
+  width: 100%;
+  height: auto;
+  display: block;
+  border-radius: 4px;
+}
+
+.wp-caption {
+  font-size: 0.8em;
+  text-align: center;
+  margin-top: 8px;
+}
+
+.wp-links {
+  margin-top: 12px;
+}
+
+@media (max-width: 600px) {
+  .wp-content {
+    flex-direction: column;
+  }
+
+  .wp-text,
+  .wp-figure {
+    width: 100%;
+  }
+}
+</style>
+
+<h2>Working Papers</h2>
+
+{% assign papers = site.workingpapers | sort: "date" | reverse %}
+
+{% for paper in papers %}
+
+<div class="working-paper">
+
+  <h3>{{ paper.title }}</h3>
+
+  {% if paper.coauthors %}
+    <p class="wp-coauthors">
+      with {{ paper.coauthors }}
+    </p>
+  {% endif %}
+
+  <div class="wp-content">
+
+    <div class="wp-text">
+
+      {% if paper.abstract %}
+        <strong>Abstract:</strong>
+        {{ paper.abstract | markdownify }}
+      {% endif %}
+
+      {% if paper.paperurl %}
+        <p class="wp-links">
+          <a href="{{ paper.paperurl | relative_url }}" target="_blank" rel="noopener">
+            Working Paper (PDF)
+          </a>
+        </p>
+      {% endif %}
+
+    </div>
+
+    {% if paper.image %}
+      <div class="wp-figure">
+
+        <img src="{{ paper.image | relative_url }}"
+             alt="{{ paper.figure_caption | default: paper.title | escape }}">
+
+        {% if paper.figure_caption %}
+          <p class="wp-caption">
+            {{ paper.figure_caption }}
+          </p>
+        {% endif %}
+
+      </div>
+    {% endif %}
+
+  </div>
+
+</div>
+
+{% endfor %}

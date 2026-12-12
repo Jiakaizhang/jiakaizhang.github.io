@@ -42,3 +42,100 @@
 .page__footer {
   display: none !important;
 }
+
+/* Research dropdown navigation */
+
+#site-nav .nav-dropdown {
+  position: relative;
+}
+
+/* Main navigation title */
+#site-nav .nav-dropdown > summary {
+  display: block;
+  margin: 0 1rem;
+  padding: 0.5rem 0;
+  cursor: pointer;
+  list-style: none;
+  white-space: nowrap;
+  color: var(--global-masthead-link-color);
+}
+
+#site-nav .nav-dropdown > summary::-webkit-details-marker {
+  display: none;
+}
+
+/* Dropdown arrow */
+#site-nav .dropdown-arrow {
+  font-size: 0.75em;
+  margin-left: 4px;
+}
+
+/* Selected Research heading */
+#site-nav .selected .nav-dropdown > summary {
+  font-weight: 700;
+  color: var(--global-text-color);
+  border-bottom: 2px solid var(--global-text-color);
+}
+
+/* Dropdown menu container */
+#site-nav .nav-dropdown-menu {
+  position: absolute;
+  top: 100%;
+  left: 1rem;
+  min-width: 180px;
+  margin: 0;
+  padding: 5px 0;
+  background: var(--global-bg-color, #fff);
+  border: 1px solid var(--global-border-color, #ddd);
+  border-radius: 4px;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.12);
+  z-index: 1000;
+  list-style: none;
+}
+
+/* Hide closed dropdown */
+#site-nav .nav-dropdown:not([open]) .nav-dropdown-menu {
+  display: none;
+}
+
+#site-nav .nav-dropdown[open] .nav-dropdown-menu {
+  display: block;
+}
+
+/* Dropdown menu items */
+#site-nav .nav-dropdown-menu li {
+  display: block;
+  font-weight: normal;
+  border: none;
+}
+
+/* Dropdown links */
+#site-nav .nav-dropdown-menu a {
+  display: block;
+  margin: 0;
+  padding: 10px 18px;
+  font-size: 0.9em;
+  font-weight: normal;
+  white-space: nowrap;
+  text-decoration: none;
+  color: var(--global-masthead-link-color);
+  border: none;
+  pointer-events: auto;
+  cursor: pointer;
+}
+
+#site-nav .nav-dropdown-menu a::before {
+  display: none;
+}
+
+#site-nav .nav-dropdown-menu a:hover {
+  background: var(--global-border-color, #eee);
+  border: none;
+}
+
+/* Mobile navigation */
+#site-nav .hidden-links .nav-dropdown-menu {
+  position: static;
+  box-shadow: none;
+  border: none;
+}

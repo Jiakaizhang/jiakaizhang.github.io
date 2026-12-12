@@ -10,6 +10,11 @@
 main:
   - title: "Research"
     url: /research/
+    children:
+      - title: "Publications"
+        url: /research/
+      - title: "Working Papers"
+        url: /workingpapers/
 
   # - title: "Talks"
   #   url: /talks/    
