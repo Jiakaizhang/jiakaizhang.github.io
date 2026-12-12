@@ -2,6 +2,8 @@
 title: "How Does Land Use Policy Affect Local Labor and Housing Markets?"
 coauthors: '<a href="https://www.mengtingchen.com/" target="_blank" rel="noopener">Meng-Ting Chen</a>'
 date: 2026-07-01
+status: "R&R"
+journal: "Canadian Journal of Economics"
 
 abstract: >
   Amid China’s rapid urbanization, local governments face the challenge of allocating

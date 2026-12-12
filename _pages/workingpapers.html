@@ -49,6 +49,11 @@ author_profile: true
   opacity: 0.8;
 }
 
+.wp-status {
+  font-size: 1em;
+  opacity: 0.9;
+}
+
 .wp-content {
   display: flex;
   align-items: flex-start;
@@ -133,6 +138,15 @@ author_profile: true
     {% if paper.date %}
       <span class="wp-date">
         {{ paper.date | date: "%B %Y" }}
+      </span>
+    {% endif %}
+    
+    {% if paper.status %}
+      {% if paper.paperurl or paper.date %}
+        <span class="wp-separator">|</span>
+      {% endif %}
+      <span class="wp-status">
+       {{ paper.status }}{% if paper.journal %} — <em>{{ paper.journal }}</em>{% endif %}
       </span>
     {% endif %}
 
