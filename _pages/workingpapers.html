@@ -108,7 +108,7 @@ author_profile: true
 
 <h2 class="wp-main-heading">Working Papers</h2>
 
-{% assign papers = site.workingpapers | sort: "date" | reverse %}
+{% assign papers = site.workingpapers | sort: "order" %}
 
 {% for paper in papers %}
 

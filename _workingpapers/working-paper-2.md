@@ -2,6 +2,7 @@
 title: "Mapping Multidimensional Flood Risk and Socioeconomic Relevance to Local Business Dynamics Across the United States"
 coauthors: 'Joshua Andrews <em>(Undergraduate Student)</em>, <a href="https://shiyanzh.github.io/" target="_blank" rel="noopener">Shiyan Zhang</a>, and <a href="https://sites.google.com/a/nmt.edu/human-centered-computing-and-security-lab/home" target="_blank" rel="noopener">Jun Zheng</a>'
 date: 2026-09-21
+order: 2
 status: "Under Review"
 journal: "npj Environmental Social Sciences"
 
