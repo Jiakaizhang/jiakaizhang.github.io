@@ -8,6 +8,14 @@ author_profile: true
 {% include base_path %}
 
 <style>
+.wp-main-heading {
+  font-size: 1.5em;
+  font-weight: 700;
+  margin-bottom: 25px;
+  padding-bottom: 12px;
+  border-bottom: 1px solid var(--global-border-color, #e0e0e0);
+}
+
 .working-paper {
   margin-bottom: 40px;
   padding-bottom: 25px;
@@ -15,14 +23,30 @@ author_profile: true
 }
 
 .working-paper h3 {
-  font-size: 1.2em;
+  font-size: 1.15em;
   margin-top: 20px;
   margin-bottom: 8px;
 }
 
 .wp-coauthors {
   font-size: 0.95em;
-  margin-bottom: 15px;
+  margin-top: 5px;
+  margin-bottom: 8px;
+}
+
+.wp-links {
+  font-size: 0.85em;
+  margin-top: 5px;
+  margin-bottom: 20px;
+}
+
+.wp-separator {
+  margin: 0 10px;
+  opacity: 0.6;
+}
+
+.wp-date {
+  opacity: 0.8;
 }
 
 .wp-content {
@@ -32,14 +56,19 @@ author_profile: true
 }
 
 .wp-text {
-  flex: 3;
+  flex: 11;
   min-width: 0;
   font-size: 0.9em;
   line-height: 1.6;
 }
 
+.wp-abstract p {
+  margin-top: 5px;
+  margin-bottom: 10px;
+}
+
 .wp-figure {
-  flex: 2;
+  flex: 9;
   min-width: 0;
 }
 
@@ -48,16 +77,22 @@ author_profile: true
   height: auto;
   display: block;
   border-radius: 4px;
+  cursor: zoom-in;
 }
 
 .wp-caption {
   font-size: 0.8em;
+  font-style: italic;
   text-align: center;
   margin-top: 8px;
+  margin-bottom: 4px;
 }
 
-.wp-links {
-  margin-top: 12px;
+.wp-enlarge {
+  font-size: 0.75em;
+  text-align: center;
+  opacity: 0.7;
+  margin-top: 4px;
 }
 
 @media (max-width: 600px) {
@@ -72,7 +107,7 @@ author_profile: true
 }
 </style>
 
-<h2>Working Papers</h2>
+<h2 class="wp-main-heading">Working Papers</h2>
 
 {% assign papers = site.workingpapers | sort: "date" | reverse %}
 
@@ -88,21 +123,37 @@ author_profile: true
     </p>
   {% endif %}
 
+  <div class="wp-links">
+
+    {% if paper.paperurl %}
+      <a href="{{ paper.paperurl | relative_url }}"
+         target="_blank" rel="noopener">
+        Working Paper (PDF)
+      </a>
+    {% endif %}
+
+    {% if paper.paperurl and paper.date %}
+      <span class="wp-separator">|</span>
+    {% endif %}
+
+    {% if paper.date %}
+      <span class="wp-date">
+        {{ paper.date | date: "%B %Y" }}
+      </span>
+    {% endif %}
+
+  </div>
+
   <div class="wp-content">
 
     <div class="wp-text">
 
       {% if paper.abstract %}
-        <strong>Abstract:</strong>
-        {{ paper.abstract | markdownify }}
-      {% endif %}
+        <strong>Abstract</strong>
 
-      {% if paper.paperurl %}
-        <p class="wp-links">
-          <a href="{{ paper.paperurl | relative_url }}" target="_blank" rel="noopener">
-            Working Paper (PDF)
-          </a>
-        </p>
+        <div class="wp-abstract">
+          {{ paper.abstract | markdownify }}
+        </div>
       {% endif %}
 
     </div>
@@ -110,14 +161,19 @@ author_profile: true
     {% if paper.image %}
       <div class="wp-figure">
 
-        <img src="{{ paper.image | relative_url }}"
-             alt="{{ paper.figure_caption | default: paper.title | escape }}">
+        <a href="{{ paper.image | relative_url }}"
+           target="_blank" rel="noopener">
+          <img src="{{ paper.image | relative_url }}"
+               alt="{{ paper.figure_caption | default: paper.title | escape }}">
+        </a>
 
         {% if paper.figure_caption %}
           <p class="wp-caption">
             {{ paper.figure_caption }}
           </p>
         {% endif %}
+
+        <p class="wp-enlarge">Click to enlarge</p>
 
       </div>
     {% endif %}

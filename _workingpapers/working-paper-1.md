@@ -1,6 +1,6 @@
 ---
 title: "How Does Land Use Policy Affect Local Labor and Housing Markets?"
-coauthors: "Meng-Ting Chen"
+coauthors: '<a href="https://www.mengtingchen.com/" target="_blank" rel="noopener">Meng-Ting Chen</a>'
 date: 2026-07-01
 
 abstract: >
@@ -20,6 +20,6 @@ abstract: >
   incentives with welfare.
 
 image: "/images/paper/working-paper-1.png"
-figure_caption: "Land allocation and welfare under alternative political objectives."
+figure_caption: "Figure 4: Land allocation and welfare under alternative political objectives."
 paperurl: "/files/working-paper-1.pdf"
 ---
