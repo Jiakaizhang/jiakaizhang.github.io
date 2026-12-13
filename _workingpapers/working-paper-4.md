@@ -19,5 +19,5 @@ abstract: >
 
 image: "/images/paper/working-paper-4.png"
 figure_caption: "Figure E.1: Synthetic DID event study estimates: Effects on productivity and labor outcomes."
-paperurl: "/files/working-paper-4.pdf"
+available_on_request: true
 ---

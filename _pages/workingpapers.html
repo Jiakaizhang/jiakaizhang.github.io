@@ -122,17 +122,21 @@ author_profile: true
     </p>
   {% endif %}
 
-  <div class="wp-links">
+<div class="wp-links">
 
     {% if paper.paperurl %}
       <a href="{{ paper.paperurl | relative_url }}"
          target="_blank" rel="noopener">
         Working Paper (PDF)
       </a>
+    {% elsif paper.available_on_request %}
+      <span>Available upon Request</span>
     {% endif %}
 
-    {% if paper.paperurl and paper.date %}
-      <span class="wp-separator">|</span>
+    {% if paper.paperurl or paper.available_on_request %}
+      {% if paper.date %}
+        <span class="wp-separator">|</span>
+      {% endif %}
     {% endif %}
 
     {% if paper.date %}
@@ -140,17 +144,17 @@ author_profile: true
         {{ paper.date | date: "%B %Y" }}
       </span>
     {% endif %}
-    
+
     {% if paper.status %}
-      {% if paper.paperurl or paper.date %}
+      {% if paper.paperurl or paper.available_on_request or paper.date %}
         <span class="wp-separator">|</span>
       {% endif %}
       <span class="wp-status">
-       {{ paper.status }}{% if paper.journal %} — <em>{{ paper.journal }}</em>{% endif %}
+        {{ paper.status }}{% if paper.journal %} — <em>{{ paper.journal }}</em>{% endif %}
       </span>
     {% endif %}
 
-  </div>
+</div>
 
   <div class="wp-content">
 
