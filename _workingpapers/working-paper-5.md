@@ -1,7 +1,7 @@
 ---
 title: "Direct and Spillover Effects of Wildfire Events on Human Mobility: Evidence from California"
 coauthors: '<a href="https://shiyanzh.github.io/" target="_blank" rel="noopener">Shiyan Zhang</a>, <a href="https://www.geog.psu.edu/directory/manzhu-yu" target="_blank" rel="noopener">Manzhu Yu</a>, and <a href="https://www.xiaohuang116.com/" target="_blank" rel="noopener">Xiao Huang</a>'
-date: 2026-12-01
+date: 2026-08-24
 order: 5
 status: "Under Review"
 journal: "Computers, Environment and Urban Systems"
